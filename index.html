@@ -230,5 +230,22 @@ document.getElementById('importFile').onchange=async e=>{let f=e.target.files[0]
 document.getElementById('greeting').textContent=new Date().getHours()<12?'Make this morning count.':new Date().getHours()<18?'Make today count.':'End today with intention.';
 renderDaily();renderSmall();renderGoals();renderHabits();renderStats();renderHistory();
 </script>
-<script>if('serviceWorker' in navigator && (location.protocol==='https:'||location.hostname==='localhost')){window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js').catch(()=>{}));}</script>
+<script>
+if ('serviceWorker' in navigator &&
+    (location.protocol === 'https:' || location.hostname === 'localhost')) {
+
+  window.addEventListener('load', async () => {
+    try {
+      const registration = await navigator.serviceWorker.register(
+        './service-worker.js',
+        { updateViaCache: 'none' }
+      );
+
+      await registration.update();
+    } catch (error) {
+      console.log('App update check unavailable:', error);
+    }
+  });
+}
+</script>
 </body></html>

@@ -1,0 +1,10 @@
+{
+  "name": "BETTER 2027",
+  "short_name": "BETTER 2027",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f7f5ef",
+  "theme_color": "#263d32",
+  "description": "Your personal year of small steps and steady progress.",
+  "icons": []
+}

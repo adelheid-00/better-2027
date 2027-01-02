@@ -28,7 +28,7 @@
  <div class="hero-stat"><small style="color:#c5d5c3">TODAY'S CHECK-IN</small><strong id="heroCount">0/15</strong><small style="color:#d4dfd1" id="heroPercent">0% completed</small><div class="progress"><span id="heroBar"></span></div></div>
 </section>
 <nav class="tabs desktop-tabs" id="tabs">
- <button class="tab active" data-page="home">⌂ Home</button><button class="tab" data-page="history">▦ History</button><button class="tab" data-page="goals">◎ Goals</button><button class="tab" data-page="habits">▦ Habits</button><button class="tab" data-page="money">◇ Money</button><button class="tab" data-page="progress">↗ Progress</button><button class="tab" data-page="journal">✎ Journal</button><button class="tab" data-page="yearcolors">▦ Year in Colors</button><button class="tab" data-page="declutter">✧ Declutter</button>
+ <button class="tab active" data-page="home">⌂ Home</button><button class="tab" data-page="history">▦ History</button><button class="tab" data-page="goals">◎ Goals</button><button class="tab" data-page="habits">▦ Habits</button><button class="tab" data-page="money">◇ Money</button><button class="tab" data-page="progress">↗ Progress</button><button class="tab" data-page="journal">✎ Journal</button><button class="tab" data-page="yearcolors">▦ Year in Colors</button>
 </nav>
 <main>
 <section id="page-home">
@@ -106,168 +106,13 @@
   <p class="note" style="margin-top:12px">You can update a past day at any time. Your entries are saved on this device and included in your regular Backup file.</p>
  </div>
 </section>
-
- <section id="page-declutter" class="navhidden">
- <h2 class="screen-title">30-Day Declutter Challenge</h2>
- <p class="sub">A lighter space, one small step at a time. Just 10–15 minutes a day. No need to rush.</p>
-
- <div class="card">
-  <div class="section-head">
-   <h3>Your January progress</h3>
-   <span class="tag" id="declutterCount">0/30 completed</span>
-  </div>
-  <div style="display:flex;align-items:baseline;gap:8px;margin:8px 0">
-   <strong id="declutterPercent" style="font:32px Georgia,serif">0%</strong>
-   <span class="muted" style="font-size:12px">of your challenge completed</span>
-  </div>
-  <div class="progress" style="background:#edf0e9">
-   <span id="declutterBar" style="background:var(--forest2);width:0%"></span>
-  </div>
-  <p class="note" style="margin-top:12px">You can complete a task whenever you're ready. Missed a day? Just continue where you left off.</p>
- </div>
-
- <div id="declutterTasks"></div>
-
- <div class="card">
-  <h3>A little reminder</h3>
-  <p class="affirm" style="margin-top:12px">I'm not trying to create a perfect home. I'm creating a space that feels lighter, calmer, and easier to live in.</p>
-  <p class="note">Your checkmarks are saved automatically on this device and included in your regular Backup file.</p>
- </div>
-</section>
- 
 </main>
 <div class="footer">BETTER 2027 · Not a perfect year. Just a better one.</div>
 </div>
-<nav class="mobilebar" id="mobileNav"><button class="active" data-page="home"><b>⌂</b>Home</button><button data-page="history"><b>▦</b>History</button><button data-page="goals"><b>◎</b>Goals</button><button data-page="habits"><b>▦</b>Habits</button><button data-page="money"><b>◇</b>Money</button><button data-page="progress"><b>↗</b>Progress</button><button data-page="journal"><b>✎</b>Journal</button><button data-page="yearcolors"><b>▦</b>Colors</button><button data-page="declutter"><b>✧</b>Declutter</button></nav>
+<nav class="mobilebar" id="mobileNav"><button class="active" data-page="home"><b>⌂</b>Home</button><button data-page="history"><b>▦</b>History</button><button data-page="goals"><b>◎</b>Goals</button><button data-page="habits"><b>▦</b>Habits</button><button data-page="money"><b>◇</b>Money</button><button data-page="progress"><b>↗</b>Progress</button><button data-page="journal"><b>✎</b>Journal</button><button data-page="yearcolors"><b>▦</b>Colors</button></nav>
 <div class="toast" id="toast">Saved</div>
 <script>
 const KEY='better2027_v1';
-
-const declutterWeeks = [
- {
-  title:'Week 1 · Personal space',
-  description:'Start with the things you use every day.',
-  tasks:[
-   'Declutter your bedside table.',
-   'Clean out your everyday bag.',
-   'Remove unused items from your bedroom.',
-   'Organize your skincare and toiletries.',
-   'Clean your wallet and remove old receipts.',
-   'Sort your clothes: keep, donate, or discard.',
-   'Organize your shoes and slippers.'
-  ]
- },
- {
-  title:'Week 2 · Home reset',
-  description:'Give small areas of your home a fresh start.',
-  tasks:[
-   'Declutter one drawer.',
-   'Organize one cabinet shelf.',
-   'Clean and organize your desk.',
-   'Remove unused bathroom essentials.',
-   'Organize your accessories and jewelry.',
-   'Clear one cluttered corner.',
-   'Change your bedsheets and tidy your bedroom.'
-  ]
- },
- {
-  title:'Week 3 · Digital declutter',
-  description:'Make your phone and computer easier to use.',
-  tasks:[
-   'Delete unnecessary screenshots.',
-   'Organize your phone gallery.',
-   'Uninstall unused apps.',
-   'Clean up your phone home screen.',
-   'Organize your computer desktop.',
-   'Sort your photo and video folders.',
-   'Delete duplicate and unnecessary files.'
-  ]
- },
- {
-  title:'Week 4 · Life and work',
-  description:'Clear out the little things you've been putting off.',
-  tasks:[
-   'Check skincare and toiletries for expired products.',
-   'Organize medicines and supplements; safely dispose of expired items.',
-   'Sort old papers and documents.',
-   'Organize your video editing project folders.',
-   'Clean your Downloads folder and empty the recycle bin.',
-   'Review subscriptions and recurring expenses.',
-   'Sort chargers, cables, and unused gadgets.'
-  ]
- },
- {
-  title:'Final 2 days · Fresh start',
-  description:'Finish with a little breathing room.',
-  tasks:[
-   'Find 10 things to donate, sell, or discard.',
-   'Do a final 15-minute room reset.'
-  ]
- }
-];
-
-function renderDeclutter(){
- const completed = Object.values(state.declutter || {}).filter(Boolean).length;
- const total = 30;
- const percent = Math.round(completed / total * 100);
-
- document.getElementById('declutterCount').textContent =
-  `${completed}/${total} completed`;
-
- document.getElementById('declutterPercent').textContent =
-  percent + '%';
-
- document.getElementById('declutterBar').style.width =
-  percent + '%';
-
- let day = 0;
-
- document.getElementById('declutterTasks').innerHTML =
-  declutterWeeks.map(week => {
-   const tasks = week.tasks.map(task => {
-    day++;
-    const checked = !!state.declutter[day];
-
-    return `
-     <div class="item ${checked ? 'done' : ''}">
-      <input
-       type="checkbox"
-       data-declutter="${day}"
-       ${checked ? 'checked' : ''}
-       aria-label="Day ${day}: ${esc(task)}"
-      >
-      <label>
-       <strong style="font-size:11px;color:var(--muted);display:block">
-        DAY ${day}
-       </strong>
-       ${esc(task)}
-      </label>
-      <span class="tag" style="white-space:nowrap">10–15 min</span>
-     </div>
-    `;
-   }).join('');
-
-   return `
-    <div class="card">
-     <div class="section-head">
-      <h3>${esc(week.title)}</h3>
-     </div>
-     <p class="sub">${esc(week.description)}</p>
-     ${tasks}
-    </div>
-   `;
-  }).join('');
-
- document.querySelectorAll('[data-declutter]').forEach(input => {
-  input.onchange = () => {
-   state.declutter[input.dataset.declutter] = input.checked;
-   save();
-   renderDeclutter();
-   toast('Declutter progress saved');
-  };
- });
-}
- 
 let activeDate=localToday();
 let historyMonth=activeDate.slice(0,7);
 function localToday(){const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}
@@ -309,8 +154,8 @@ const yearTrackers=[
 ];
 
 let state=load();
-function blank(){return {daily:{},small:{},weekly:{},monthly:{},priority:{},expenses:[],audits:{},weights:[],journals:{},yearColors:{},declutter:{},income:10000,emergency:0,debtStart:150000,debtCurrent:150000,annual:{},lists:{},listTypes:{}}}
-function load(){try{let saved={...blank(),...JSON.parse(localStorage.getItem(KEY)||'{}')};saved.lists=saved.lists||{};saved.listTypes=saved.listTypes||{};saved.declutter=saved.declutter||{};saved.declutter=saved.declutter||{};saved.declutter=saved.declutter||{};for(const [date,checks] of Object.entries(saved.small||{})){const migrated={};for(const [k,v] of Object.entries(checks||{})){const label=/^\d+$/.test(k)?small[+k]:k;if(label)migrated[label]=v}saved.small[date]=migrated}for(const [k,v] of Object.entries(saved.annual||{})){if(/^\d+_\d+$/.test(k)){const [g,i]=k.split('_').map(Number),label=annual[g]?.[1]?.[i];if(label)saved.annual['item:'+label]=v;delete saved.annual[k]}}return saved}catch(e){return blank()}}
+function blank(){return {daily:{},small:{},weekly:{},monthly:{},priority:{},expenses:[],audits:{},weights:[],journals:{},yearColors:{},income:10000,emergency:0,debtStart:150000,debtCurrent:150000,annual:{},lists:{},listTypes:{}}}
+function load(){try{let saved={...blank(),...JSON.parse(localStorage.getItem(KEY)||'{}')};saved.lists=saved.lists||{};saved.listTypes=saved.listTypes||{};for(const [date,checks] of Object.entries(saved.small||{})){const migrated={};for(const [k,v] of Object.entries(checks||{})){const label=/^\d+$/.test(k)?small[+k]:k;if(label)migrated[label]=v}saved.small[date]=migrated}for(const [k,v] of Object.entries(saved.annual||{})){if(/^\d+_\d+$/.test(k)){const [g,i]=k.split('_').map(Number),label=annual[g]?.[1]?.[i];if(label)saved.annual['item:'+label]=v;delete saved.annual[k]}}return saved}catch(e){return blank()}}
 function getList(key){if(key==='annual')return (state.lists.annual||annual.flatMap((g)=>g[1])).slice();return (state.lists[key]||({daily:daily.map(x=>x[0]),small:small.slice(),weekly:weekly.slice(),monthly:monthly.slice()}[key]||[])).slice()}
 function setList(key,items){state.lists[key]=items;save()}
 function migrateListLabel(key,oldName,newName){if(oldName===newName)return;if(key==='daily'){const def=daily.find(x=>x[0]===oldName),savedType=state.listTypes[oldName]||(def?{type:def[1],opts:def[2]||[]}:null);if(savedType)state.listTypes[newName]=savedType;delete state.listTypes[oldName];for(const d of Object.values(state.daily||{})){if(Object.prototype.hasOwnProperty.call(d,oldName)){d[newName]=d[oldName];delete d[oldName]}}}else if(key==='small'){for(const d of Object.values(state.small||{})){if(Object.prototype.hasOwnProperty.call(d,oldName)){d[newName]=d[oldName];delete d[oldName]}}}else if(key==='weekly'||key==='monthly'){const obj=state[key]||{};if(Object.prototype.hasOwnProperty.call(obj,oldName)){obj[newName]=obj[oldName];delete obj[oldName]}}else if(key==='annual'){const oldIndex=Object.keys(state.annual||{}).find(k=>k.startsWith('item:')&&k.slice(5)===oldName);if(oldIndex){state.annual['item:'+newName]=state.annual[oldIndex];delete state.annual[oldIndex]}}}
@@ -385,22 +230,5 @@ document.getElementById('importFile').onchange=async e=>{let f=e.target.files[0]
 document.getElementById('greeting').textContent=new Date().getHours()<12?'Make this morning count.':new Date().getHours()<18?'Make today count.':'End today with intention.';
 renderDaily();renderSmall();renderGoals();renderHabits();renderStats();renderHistory();
 </script>
-<script>
-if ('serviceWorker' in navigator &&
-    (location.protocol === 'https:' || location.hostname === 'localhost')) {
-
-  window.addEventListener('load', async () => {
-    try {
-      const registration = await navigator.serviceWorker.register(
-        './service-worker.js',
-        { updateViaCache: 'none' }
-      );
-
-      await registration.update();
-    } catch (error) {
-      console.log('App update check unavailable:', error);
-    }
-  });
-}
-</script>
+<script>if('serviceWorker' in navigator && (location.protocol==='https:'||location.hostname==='localhost')){window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js').catch(()=>{}));}</script>
 </body></html>

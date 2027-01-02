@@ -116,7 +116,18 @@ button{cursor:pointer}
 .year-stat small{font-size:10px;color:var(--muted)}
 .year-entry{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:end}
 .year-entry .field{margin:0}
-.year-entry select{min-width:180px}
+
+/* DECLUTTER */
+.declutter-intro{background:var(--sage2);border-radius:14px;padding:15px;margin-bottom:16px}
+.declutter-progress{height:10px;background:#e9ece4;border-radius:20px;overflow:hidden;margin:10px 0}
+.declutter-progress span{display:block;height:100%;background:var(--forest2);border-radius:20px;transition:width .2s}
+.declutter-task{display:flex;align-items:flex-start;gap:12px;padding:13px 2px;border-bottom:1px solid #eff0ea}
+.declutter-task:last-child{border-bottom:0}
+.declutter-task input{width:19px;height:19px;flex:none;margin:2px 0 0;accent-color:var(--forest)}
+.declutter-task label{flex:1;cursor:pointer}
+.declutter-task.done label{text-decoration:line-through;color:#9ba39a}
+.declutter-day{font-size:11px;color:var(--forest2);font-weight:700;display:block;margin-bottom:3px}
+.declutter-task small{display:block;color:var(--muted);font-size:12px;margin-top:3px}
 @media(max-width:760px){
  .year-grid{min-width:510px}
  .year-stats{grid-template-columns:repeat(3,1fr)}
@@ -133,8 +144,8 @@ button{cursor:pointer}
  .habitgrid{grid-template-columns:1fr}
  .top-actions .btn{padding:8px 10px;font-size:12px}
  .tabs{position:sticky;top:0;background:var(--cream);z-index:5}
- .mobilebar{display:flex;position:fixed;bottom:0;left:0;right:0;background:#fffefaeb;backdrop-filter:blur(12px);border-top:1px solid var(--line);justify-content:space-around;padding:9px 3px calc(9px + env(safe-area-inset-bottom));z-index:8}
- .mobilebar button{border:0;background:none;color:var(--muted);font-size:10px;display:flex;flex-direction:column;align-items:center;gap:2px}
+ .mobilebar{display:flex;position:fixed;bottom:0;left:0;right:0;background:#fffefaeb;backdrop-filter:blur(12px);border-top:1px solid var(--line);justify-content:flex-start;gap:0;padding:9px 3px calc(9px + env(safe-area-inset-bottom));z-index:8;overflow-x:auto}
+ .mobilebar button{flex:1 0 66px;border:0;background:none;color:var(--muted);font-size:10px;display:flex;flex-direction:column;align-items:center;gap:2px}
  .mobilebar button.active{color:var(--forest);font-weight:700}
  .mobilebar b{font-size:18px;font-weight:400}
  .desktop-tabs{display:none}
@@ -152,7 +163,15 @@ button{cursor:pointer}
  <div class="hero-stat"><small style="color:#c5d5c3">TODAY'S CHECK-IN</small><strong id="heroCount">0/15</strong><small style="color:#d4dfd1" id="heroPercent">0% completed</small><div class="progress"><span id="heroBar"></span></div></div>
 </section>
 <nav class="tabs desktop-tabs" id="tabs">
- <button class="tab active" data-page="home">⌂ Home</button><button class="tab" data-page="history">▦ History</button><button class="tab" data-page="goals">◎ Goals</button><button class="tab" data-page="habits">▦ Habits</button><button class="tab" data-page="money">◇ Money</button><button class="tab" data-page="progress">↗ Progress</button><button class="tab" data-page="journal">✎ Journal</button><button class="tab" data-page="yearcolors">▦ Year in Colors</button>
+ <button class="tab active" data-page="home">⌂ Home</button>
+ <button class="tab" data-page="history">▦ History</button>
+ <button class="tab" data-page="goals">◎ Goals</button>
+ <button class="tab" data-page="habits">▦ Habits</button>
+ <button class="tab" data-page="declutter">✧ Declutter</button>
+ <button class="tab" data-page="money">◇ Money</button>
+ <button class="tab" data-page="progress">↗ Progress</button>
+ <button class="tab" data-page="journal">✎ Journal</button>
+ <button class="tab" data-page="yearcolors">▦ Year in Colors</button>
 </nav>
 <main>
 <section id="page-home">
@@ -168,22 +187,47 @@ button{cursor:pointer}
   </aside>
  </div>
 </section>
+
 <section id="page-history" class="navhidden">
  <h2 class="screen-title">Daily history</h2><p class="sub">Your days are saved separately on this device. Select any date to review or update its checklist.</p>
  <div class="card"><div class="section-head"><h3>Calendar</h3><div class="date-tools"><button class="btn" id="prevMonth">←</button><strong id="historyMonthLabel"></strong><button class="btn" id="nextMonth">→</button></div></div><div class="calendar" id="historyCalendar"></div><p class="note" style="margin-top:12px">Shaded dates have saved activity. A ring marks today; the outline marks the selected date.</p></div>
  <div class="grid2"><div class="metric"><small>Days with activity</small><strong id="historyDays">0</strong></div><div class="metric"><small>Current consistency streak</small><strong id="historyStreak">0 days</strong></div></div>
  <div class="card" style="margin-top:16px"><h3>Recent days</h3><p class="sub">Open a day to see what you recorded.</p><div id="recentDays"></div></div>
 </section>
+
 <section id="page-goals" class="navhidden">
  <h2 class="screen-title">My goals</h2><p class="sub">Your priorities for 2027. Progress over perfection.</p>
  <div class="grid2" id="goalCards"></div>
  <div class="card"><h3>20 things to make 2027 better</h3><p class="sub">Your annual commitments, organized into four areas.</p><div id="annualList" class="editable-list"></div><button class="list-add" data-add-list="annual">＋ Add an annual commitment</button></div>
 </section>
+
 <section id="page-habits" class="navhidden">
  <h2 class="screen-title">Habits & routines</h2><p class="sub">Daily, weekly and monthly actions that support your goals.</p>
  <div class="layout"><div class="card"><h3>Weekly checklist</h3><p class="sub">Reset your space and prepare for the week.</p><div id="weeklyList" class="editable-list"></div><button class="list-add" data-add-list="weekly">＋ Add a weekly task</button></div><div class="card"><h3>Monthly checklist</h3><p class="sub">A little maintenance for your bigger picture.</p><div id="monthlyList" class="editable-list"></div><button class="list-add" data-add-list="monthly">＋ Add a monthly task</button></div></div>
  <div class="card"><h3>Habit guidance</h3><p class="note">Sunday: review your calendar and deadlines. Regularly: back up important work files. Keep these recurring actions light and realistic.</p></div>
 </section>
+
+<!-- NEW: DECLUTTER CHALLENGE -->
+<section id="page-declutter" class="navhidden">
+ <h2 class="screen-title">30-Day Declutter Challenge</h2>
+ <p class="sub">A lighter space, one small step at a time.</p>
+ <div class="card">
+  <div class="declutter-intro">
+   **No need to finish everything in one day.** Spend just 10–15 minutes on the task. Skip a day if you need to and continue whenever you're ready.
+  </div>
+  <div class="section-head">
+   <h3>Your challenge progress</h3>
+   <span class="tag" id="declutterCount">0/30 completed</span>
+  </div>
+  <div class="declutter-progress"><span id="declutterBar" style="width:0%"></span></div>
+  <p class="note" id="declutterPercent">0% complete · Every small reset counts.</p>
+ </div>
+ <div class="card">
+  <div class="section-head"><h3>30 small decluttering tasks</h3><span class="tag">10–15 minutes each</span></div>
+  <div id="declutterList"></div>
+ </div>
+</section>
+
 <section id="page-money" class="navhidden">
  <h2 class="screen-title">Money & financial growth</h2><p class="sub">Save first, spend second. Give every peso a purpose.</p>
  <div class="grid2">
@@ -194,16 +238,19 @@ button{cursor:pointer}
  <div class="card"><h3>Debt payoff tracker</h3><p class="sub">Keep your debt visible and update the balance after payments.</p><div class="field"><label>Starting debt target (₱)</label><input id="debtStart" type="number" value="150000"></div><div class="field"><label>Current remaining debt (₱)</label><input id="debtCurrent" type="number" value="150000"></div><div id="debtProgress"></div></div>
  <div class="card"><h3>Money rules</h3><div id="moneyRules"></div></div>
 </section>
+
 <section id="page-progress" class="navhidden">
  <h2 class="screen-title">Progress & life audits</h2><p class="sub">Look back to notice what is changing.</p>
  <div class="grid2"><div class="metric"><small>Days checked in</small><strong id="daysLogged">0</strong></div><div class="metric"><small>Checklist actions completed</small><strong id="actionsDone">0</strong></div></div>
  <div class="card" style="margin-top:16px"><h3>Monthly life audit</h3><p class="sub">Review your finances, health, career, habits and accomplishments.</p><div class="field"><label>Month</label><input id="auditMonth" type="month"></div><div class="field"><label>Finances — how did your money go?</label><textarea id="auditFinance"></textarea></div><div class="field"><label>Health — what improved?</label><textarea id="auditHealth"></textarea></div><div class="field"><label>Career — what did you accomplish or learn?</label><textarea id="auditCareer"></textarea></div><div class="field"><label>Habits — what was consistent or difficult?</label><textarea id="auditHabits"></textarea></div><div class="field"><label>Accomplishments — what are you proud of?</label><textarea id="auditWins"></textarea></div><button class="btn primary" id="saveAudit">Save monthly audit</button><div id="auditHistory"></div></div>
  <div class="card"><h3>Weight & activity log</h3><p class="sub">Optional. Track trends gently, not as a daily judgement.</p><div class="grid2"><div class="field"><label>Weight (kg)</label><input id="weight" type="number" step=".1" placeholder="e.g. 83.5"></div><div class="field"><label>Steps</label><input id="weightSteps" type="number" placeholder="e.g. 6500"></div></div><button class="btn" id="addWeight">Save entry</button><div id="weightHistory"></div></div>
 </section>
+
 <section id="page-journal" class="navhidden">
  <h2 class="screen-title">Journal</h2><p class="sub">A place to be honest with yourself, without judgement.</p>
  <div class="card"><div class="field"><label>Date</label><input type="date" id="journalDate"></div><div class="field"><label>What went well today?</label><textarea id="journalGood"></textarea></div><div class="field"><label>What did I struggle with?</label><textarea id="journalHard"></textarea></div><div class="field"><label>Did I spend my time and money wisely?</label><textarea id="journalWise"></textarea></div><div class="field"><label>What can I do better tomorrow?</label><textarea id="journalTomorrow"></textarea></div><div class="field"><label>Anything else on my mind?</label><textarea id="journalExtra"></textarea></div><button class="btn primary" id="saveJournal">Save reflection</button><div id="journalHistory"></div></div>
 </section>
+
 <section id="page-yearcolors" class="navhidden">
  <h2 class="screen-title">2027 in Colors</h2>
  <p class="sub">One small square for every day. Choose a tracker, record your day, and watch your year take shape.</p>
@@ -233,8 +280,20 @@ button{cursor:pointer}
 </main>
 <div class="footer">BETTER 2027 · Not a perfect year. Just a better one.</div>
 </div>
-<nav class="mobilebar" id="mobileNav"><button class="active" data-page="home"><b>⌂</b>Home</button><button data-page="history"><b>▦</b>History</button><button data-page="goals"><b>◎</b>Goals</button><button data-page="habits"><b>▦</b>Habits</button><button data-page="money"><b>◇</b>Money</button><button data-page="progress"><b>↗</b>Progress</button><button data-page="journal"><b>✎</b>Journal</button><button data-page="yearcolors"><b>▦</b>Colors</button></nav>
+
+<nav class="mobilebar" id="mobileNav">
+ <button class="active" data-page="home"><b>⌂</b>Home</button>
+ <button data-page="history"><b>▦</b>History</button>
+ <button data-page="goals"><b>◎</b>Goals</button>
+ <button data-page="habits"><b>▦</b>Habits</button>
+ <button data-page="declutter"><b>✧</b>Declutter</button>
+ <button data-page="money"><b>◇</b>Money</button>
+ <button data-page="progress"><b>↗</b>Progress</button>
+ <button data-page="journal"><b>✎</b>Journal</button>
+ <button data-page="yearcolors"><b>▦</b>Colors</button>
+</nav>
 <div class="toast" id="toast">Saved</div>
+
 <script>
 'use strict';
 
@@ -264,6 +323,40 @@ const annual=[
  ['Mindset & personal life',['Stop overexplaining yourself to people unwilling to understand.','Learn to say no without guilt.','Spend more time experiencing life instead of watching others online.']]
 ];
 
+/* NEW: 30-DAY DECLUTTER TASKS */
+const declutterTasks=[
+ ['Clear your bedside table','Remove cups, wrappers, random items and anything that does not belong there.'],
+ ['Declutter your wallet','Remove old receipts, expired cards and unnecessary papers.'],
+ ['Sort your everyday bag','Keep only the things you actually use and need.'],
+ ['Declutter your clothes','Choose five pieces you no longer wear or need.'],
+ ['Organize your shoes','Clean them, pair them up and set aside pairs you no longer use.'],
+ ['Clear one drawer','Choose just one drawer. Empty it, sort it and put back only what belongs.'],
+ ['Declutter your desk','Remove unnecessary items and keep your editing workspace clear.'],
+ ['Organize your cables','Untangle chargers and cables. Set aside broken or unused ones.'],
+ ['Clear your bathroom essentials','Discard empty containers and expired products.'],
+ ['Organize your skincare','Keep the products you use and put them in one designated place.'],
+ ['Declutter your bags and pouches','Sort reusable bags, pouches and small organizers.'],
+ ['Clean your refrigerator shelf','Check expired food and clear one shelf.'],
+ ['Declutter your pantry','Group similar items and remove expired products.'],
+ ['Sort your documents','Put important papers together and recycle unnecessary copies.'],
+ ['Organize your medicine and first-aid supplies','Check expiry dates and arrange items safely.'],
+ ['Declutter your phone apps','Delete apps you no longer use and organize the remaining ones.'],
+ ['Clean your phone gallery','Delete duplicate screenshots, blurry photos and unnecessary downloads.'],
+ ['Organize your computer desktop','Sort loose files and remove unnecessary shortcuts.'],
+ ['Clean your downloads folder','Delete files you no longer need and move important files to the right folders.'],
+ ['Declutter your email inbox','Unsubscribe from unwanted emails and delete obvious clutter.'],
+ ['Organize your editing assets','Sort project files, music, footage and exports into clear folders.'],
+ ['Review your subscriptions','Check recurring payments and cancel services you no longer use.'],
+ ['Declutter your social media','Unfollow or mute accounts that add noise or negativity.'],
+ ['Clear one shelf or surface','Choose a shelf, countertop or visible surface and reset it.'],
+ ['Sort miscellaneous items','Gather random items and return them to their proper places.'],
+ ['Declutter old packaging','Recycle boxes, bags and containers you have been keeping without a purpose.'],
+ ['Organize your hobby and personal items','Keep the things you enjoy using and give them a proper home.'],
+ ['Choose items to donate or give away','Set aside usable items that someone else could benefit from.'],
+ ['Do a 15-minute whole-room reset','Put misplaced things away and clear the most noticeable clutter.'],
+ ['Create a simple maintenance routine','Decide on a few small habits to keep your space clutter-free.']
+];
+
 const yearTrackers=[
  {id:'prepared',name:'Prepared task for this day',options:['Yes','No'],colors:['#4f946b','#d9827b'],labels:['Yes','No']},
  {id:'wake',name:'Woke up early',options:['5 AM–9 AM','10 AM onwards'],colors:['#4f946b','#d9827b'],labels:['5 AM–9 AM','10 AM onwards']},
@@ -282,7 +375,7 @@ const yearTrackers=[
  {id:'patience',name:'Patience level',options:['Low','Medium','High'],colors:['#d9827b','#e8c65a','#4f946b']}
 ];
 
-function blank(){return {daily:{},small:{},weekly:{},monthly:{},priority:{},expenses:[],audits:{},weights:[],journals:{},yearColors:{},income:10000,emergency:0,debtStart:150000,debtCurrent:150000,annual:{},lists:{},listTypes:{}}}
+function blank(){return {daily:{},small:{},weekly:{},monthly:{},priority:{},expenses:[],audits:{},weights:[],journals:{},yearColors:{},declutter:{},income:10000,emergency:0,debtStart:150000,debtCurrent:150000,annual:{},lists:{},listTypes:{}}}
 
 function load(){
  try{
@@ -290,6 +383,7 @@ function load(){
   saved.lists=saved.lists||{};
   saved.listTypes=saved.listTypes||{};
   saved.yearColors=saved.yearColors||{};
+  saved.declutter=saved.declutter||{};
   for(const [date,checks] of Object.entries(saved.small||{})){
    const migrated={};
    for(const [k,v] of Object.entries(checks||{})){
@@ -444,6 +538,34 @@ function renderHabits(){
  });
 }
 
+/* NEW: DECLUTTER RENDER AND SAVE */
+function renderDeclutter(){
+ const completed=declutterTasks.filter((task,i)=>state.declutter[i]===true).length;
+ const percent=Math.round(completed/declutterTasks.length*100);
+ $('declutterCount').textContent=completed+'/'+declutterTasks.length+' completed';
+ $('declutterBar').style.width=percent+'%';
+ $('declutterPercent').textContent=percent+'% complete · '+(completed===30?'You completed the whole challenge. Well done!':'Every small reset counts.');
+ $('declutterList').innerHTML=declutterTasks.map((task,i)=>{
+  const done=state.declutter[i]===true;
+  return `<div class="declutter-task ${done?'done':''}">
+   <input type="checkbox" id="declutter-${i}" data-declutter="${i}" ${done?'checked':''}>
+   <label for="declutter-${i}">
+    <span class="declutter-day">DAY ${String(i+1).padStart(2,'0')}</span>
+    <strong>${esc(task[0])}</strong>
+    <small>${esc(task[1])}</small>
+   </label>
+  </div>`;
+ }).join('');
+ document.querySelectorAll('[data-declutter]').forEach(el=>{
+  el.onchange=()=>{
+   state.declutter[el.dataset.declutter]=el.checked;
+   save();
+   renderDeclutter();
+   toast('Declutter progress saved');
+  };
+ });
+}
+
 function allocations(){
  let income=+$('income').value||0;state.income=income;
  let items=[['Family fund',45,'#648a70'],['Emergency fund',20,'#8baa9a'],['Travel fund',10,'#d6b67b'],['Personal savings',15,'#8796b7'],['Personal spending',10,'#c5a2a0']];
@@ -586,6 +708,7 @@ function go(page){
  if(page==='money')renderMoney();
  if(page==='progress')renderProgress();
  if(page==='journal')renderJournal();
+ if(page==='declutter')renderDeclutter();
  if(page==='yearcolors')renderYearColors();
  window.scrollTo(0,0);
 }
@@ -634,7 +757,7 @@ $('addExpense').onclick=()=>{
  save();$('expenseAmount').value='';$('expenseNote').value='';renderExpenses();toast('Expense saved');
 };
 
-/* MONTHLY AUDIT — explicit element references */
+/* MONTHLY AUDIT */
 $('saveAudit').onclick=()=>{
  let k=$('auditMonth').value;
  if(!k)return toast('Choose a month first');
@@ -656,7 +779,7 @@ $('addWeight').onclick=()=>{
  save();renderProgress();toast('Entry saved');
 };
 
-/* JOURNAL — explicit element references */
+/* JOURNAL */
 $('saveJournal').onclick=()=>{
  let k=$('journalDate').value;
  if(!k)return toast('Choose a date first');
@@ -701,12 +824,14 @@ $('importFile').onchange=async e=>{
   let d=JSON.parse(await f.text());
   if(!d||typeof d!=='object'||Array.isArray(d))throw new Error('Invalid backup');
   state={...blank(),...d};
+  state.declutter=state.declutter||{};
   save();
   location.reload();
  }catch(err){
   console.error(err);
   toast('That backup file could not be read');
  }
+ e.target.value='';
 };
 
 /* INITIAL DISPLAY */
@@ -717,6 +842,7 @@ renderGoals();
 renderHabits();
 renderStats();
 renderHistory();
+renderDeclutter();
 </script>
 <script>
 if('serviceWorker' in navigator && (location.protocol==='https:'||location.hostname==='localhost')){
